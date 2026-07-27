@@ -1,0 +1,16 @@
+[package]
+name = "app"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+openapi_client = { path = "../weather-server-traits", default-features = false, features = ["server"] }
+
+async-trait = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+env_logger = "0.11"
+hyper = { version = "1.9", features = ["full"] }
+hyper-util = { version = "0.1", features = ["service", "tokio"] }
+log = "0.4"
+swagger = { version = "7.0.1", features = ["serdejson", "server"] }
+tokio = { version = "1", features = ["full"] }

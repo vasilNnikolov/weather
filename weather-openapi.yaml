@@ -1,0 +1,162 @@
+openapi: 3.0.3
+info:
+  title: Weather API
+  description: >-
+    A web API that allows users to add data from weather stations and to query
+    the data recorded by a given station.
+  version: 1.0.0
+servers:
+  - url: /v1
+    description: Local server
+tags:
+  - name: weather
+    description: Weather station measurements
+
+paths:
+  /weather:
+    post:
+      tags:
+        - weather
+      summary: Add weather station data
+      description: Adds a single measurement reported by a weather station.
+      operationId: addWeatherData
+      requestBody:
+        description: The measurement to record, as a JSON document.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WeatherData'
+      responses:
+        '201':
+          description: The measurement was accepted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AddWeatherDataResponse'
+        '400':
+          description: The measurement was malformed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    get:
+      tags:
+        - weather
+      summary: Query a weather station
+      description: >-
+        Returns the measurements recorded by a weather station, optionally
+        restricted to a time window.
+      operationId: queryWeatherStation
+      parameters:
+        - name: station_id
+          in: query
+          description: Identifier of the weather station to query.
+          required: true
+          schema:
+            type: string
+        - name: from
+          in: query
+          description: Only return measurements taken at or after this instant.
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: to
+          in: query
+          description: Only return measurements taken at or before this instant.
+          required: false
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: The query result, as a JSON document.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryResult'
+        '400':
+          description: The query was malformed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    WeatherData:
+      type: object
+      description: A single measurement reported by a weather station.
+      required:
+        - station_id
+        - timestamp
+      properties:
+        station_id:
+          type: string
+          description: Identifier of the reporting weather station.
+          example: station-42
+        timestamp:
+          type: string
+          format: date-time
+          description: Instant at which the measurement was taken.
+        temperature_c:
+          type: number
+          format: double
+          description: Air temperature in degrees Celsius.
+          example: 21.5
+        humidity_percent:
+          type: number
+          format: double
+          description: Relative humidity in percent.
+          minimum: 0
+          maximum: 100
+          example: 63.2
+        pressure_hpa:
+          type: number
+          format: double
+          description: Barometric pressure in hectopascals.
+          example: 1013.25
+        wind_speed_ms:
+          type: number
+          format: double
+          description: Wind speed in metres per second.
+          minimum: 0
+          example: 4.1
+        wind_direction_deg:
+          type: number
+          format: double
+          description: Wind direction in degrees clockwise from true north.
+          minimum: 0
+          maximum: 360
+          example: 270
+
+    AddWeatherDataResponse:
+      type: object
+      description: Acknowledgement of an accepted measurement.
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          description: Outcome of the request.
+          example: accepted
+
+    QueryResult:
+      type: object
+      description: >-
+        The result of a weather station query, as a free-form JSON object of
+        string values.
+      additionalProperties:
+        type: string
+
+    Error:
+      type: object
+      description: An error returned by the API.
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          description: Human readable description of the error.

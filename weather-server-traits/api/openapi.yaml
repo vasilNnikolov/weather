@@ -1,0 +1,172 @@
+openapi: 3.0.3
+info:
+  description: A web API that allows users to add data from weather stations and to
+    query the data recorded by a given station.
+  title: Weather API
+  version: 1.0.0
+servers:
+- description: Local server
+  url: /v1
+tags:
+- description: Weather station measurements
+  name: weather
+paths:
+  /weather:
+    get:
+      description: "Returns the measurements recorded by a weather station, optionally\
+        \ restricted to a time window."
+      operationId: queryWeatherStation
+      parameters:
+      - description: Identifier of the weather station to query.
+        explode: true
+        in: query
+        name: station_id
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: Only return measurements taken at or after this instant.
+        explode: true
+        in: query
+        name: from
+        required: false
+        schema:
+          format: date-time
+          type: string
+        style: form
+      - description: Only return measurements taken at or before this instant.
+        explode: true
+        in: query
+        name: to
+        required: false
+        schema:
+          format: date-time
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QueryResult"
+          description: "The query result, as a JSON document."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: The query was malformed.
+      summary: Query a weather station
+      tags:
+      - weather
+    post:
+      description: Adds a single measurement reported by a weather station.
+      operationId: addWeatherData
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WeatherData"
+        description: "The measurement to record, as a JSON document."
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AddWeatherDataResponse"
+          description: The measurement was accepted.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: The measurement was malformed.
+      summary: Add weather station data
+      tags:
+      - weather
+components:
+  schemas:
+    WeatherData:
+      description: A single measurement reported by a weather station.
+      example:
+        station_id: station-42
+        timestamp: 2000-01-23T04:56:07.000+00:00
+        temperature_c: 21.5
+        humidity_percent: 63.2
+        pressure_hpa: 1013.25
+        wind_speed_ms: 4.1
+        wind_direction_deg: 270
+      properties:
+        station_id:
+          description: Identifier of the reporting weather station.
+          example: station-42
+          type: string
+        timestamp:
+          description: Instant at which the measurement was taken.
+          format: date-time
+          type: string
+        temperature_c:
+          description: Air temperature in degrees Celsius.
+          example: 21.5
+          format: double
+          type: number
+        humidity_percent:
+          description: Relative humidity in percent.
+          example: 63.2
+          format: double
+          maximum: 100
+          minimum: 0
+          type: number
+        pressure_hpa:
+          description: Barometric pressure in hectopascals.
+          example: 1013.25
+          format: double
+          type: number
+        wind_speed_ms:
+          description: Wind speed in metres per second.
+          example: 4.1
+          format: double
+          minimum: 0
+          type: number
+        wind_direction_deg:
+          description: Wind direction in degrees clockwise from true north.
+          example: 270
+          format: double
+          maximum: 360
+          minimum: 0
+          type: number
+      required:
+      - station_id
+      - timestamp
+      type: object
+    AddWeatherDataResponse:
+      description: Acknowledgement of an accepted measurement.
+      example:
+        status: accepted
+      properties:
+        status:
+          description: Outcome of the request.
+          example: accepted
+          type: string
+      required:
+      - status
+      type: object
+    QueryResult:
+      additionalProperties:
+        type: string
+      description: "The result of a weather station query, as a free-form JSON object\
+        \ of string values."
+      type: object
+    Error:
+      description: An error returned by the API.
+      example:
+        message: message
+      properties:
+        message:
+          description: Human readable description of the error.
+          type: string
+      required:
+      - message
+      type: object
+
