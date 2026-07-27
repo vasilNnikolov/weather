@@ -37,7 +37,6 @@ fn main() {
         .arg(
             Arg::new("operation")
                 .help("Sets the operation to run")
-                // .value_parser(Vec::<&str>::from([]))
                 .required(true)
                 .index(1),
         )
@@ -145,17 +144,14 @@ fn main() {
             info!("{:?} (X-Span-ID: {:?})", result, (client.context() as &dyn Has<XSpanIdString>).get().clone());
         },
         */
-        // Disabled because there's no example.
         Some("QueryWeatherStation") => {
-            let result =
-                rt.block_on(client.query_weather_station(String::from("stationid"), None, None));
+            let result = rt.block_on(client.query_weather_station(String::from("asd"), None, None));
             info!(
                 "{:?} (X-Span-ID: {:?})",
                 result,
                 (client.context() as &dyn Has<XSpanIdString>).get().clone()
             );
         }
-
         _ => {
             panic!("Invalid operation provided")
         }

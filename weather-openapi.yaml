@@ -30,12 +30,14 @@ paths:
       responses:
         '201':
           description: The measurement was accepted.
+          x-response-id: Accepted
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/AddWeatherDataResponse'
         '400':
           description: The measurement was malformed.
+          x-response-id: BadRequest
           content:
             application/json:
               schema:
@@ -73,12 +75,14 @@ paths:
       responses:
         '200':
           description: The query result, as a JSON document.
+          x-response-id: Success
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/QueryResult'
         '400':
           description: The query was malformed.
+          x-response-id: BadRequest
           content:
             application/json:
               schema:
@@ -110,8 +114,6 @@ components:
           type: number
           format: double
           description: Relative humidity in percent.
-          minimum: 0
-          maximum: 100
           example: 63.2
         pressure_hpa:
           type: number
@@ -122,14 +124,11 @@ components:
           type: number
           format: double
           description: Wind speed in metres per second.
-          minimum: 0
           example: 4.1
         wind_direction_deg:
           type: number
           format: double
           description: Wind direction in degrees clockwise from true north.
-          minimum: 0
-          maximum: 360
           example: 270
 
     AddWeatherDataResponse:

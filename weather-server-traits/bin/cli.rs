@@ -149,14 +149,14 @@ async fn main() -> Result<()> {
             debug!("Result: {:?}", result);
 
             match result {
-                AddWeatherDataResponse::TheMeasurementWasAccepted
+                AddWeatherDataResponse::Accepted
                 (body)
-                => "TheMeasurementWasAccepted\n".to_string()
+                => "Accepted\n".to_string()
                    +
                     &serde_json::to_string_pretty(&body)?,
-                AddWeatherDataResponse::TheMeasurementWasMalformed
+                AddWeatherDataResponse::BadRequest
                 (body)
-                => "TheMeasurementWasMalformed\n".to_string()
+                => "BadRequest\n".to_string()
                    +
                     &serde_json::to_string_pretty(&body)?,
             }
@@ -176,14 +176,14 @@ async fn main() -> Result<()> {
             debug!("Result: {:?}", result);
 
             match result {
-                QueryWeatherStationResponse::TheQueryResult
+                QueryWeatherStationResponse::Success
                 (body)
-                => "TheQueryResult\n".to_string()
+                => "Success\n".to_string()
                    +
                     &serde_json::to_string_pretty(&body)?,
-                QueryWeatherStationResponse::TheQueryWasMalformed
+                QueryWeatherStationResponse::BadRequest
                 (body)
-                => "TheQueryWasMalformed\n".to_string()
+                => "BadRequest\n".to_string()
                    +
                     &serde_json::to_string_pretty(&body)?,
             }

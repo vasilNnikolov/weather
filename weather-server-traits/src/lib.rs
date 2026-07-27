@@ -25,11 +25,11 @@ pub use auth::{AuthenticationApi, Claims};
 #[must_use]
 pub enum AddWeatherDataResponse {
     /// The measurement was accepted.
-    TheMeasurementWasAccepted
+    Accepted
     (models::AddWeatherDataResponse)
     ,
     /// The measurement was malformed.
-    TheMeasurementWasMalformed
+    BadRequest
     (models::Error)
 }
 
@@ -37,11 +37,11 @@ pub enum AddWeatherDataResponse {
 #[must_use]
 pub enum QueryWeatherStationResponse {
     /// The query result, as a JSON document.
-    TheQueryResult
+    Success
     (std::collections::HashMap<String, String>)
     ,
     /// The query was malformed.
-    TheQueryWasMalformed
+    BadRequest
     (models::Error)
 }
 

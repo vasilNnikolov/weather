@@ -57,7 +57,7 @@ where
             context.get().0.clone()
         );
 
-        Ok(AddWeatherDataResponse::TheMeasurementWasAccepted(
+        Ok(AddWeatherDataResponse::Accepted(
             models::AddWeatherDataResponse::new("accepted".to_string()),
         ))
     }
@@ -83,7 +83,7 @@ where
         let mut result = HashMap::new();
         result.insert("test key".to_string(), "test value".to_string());
 
-        Ok(QueryWeatherStationResponse::TheQueryResult(result))
+        Ok(QueryWeatherStationResponse::Success(result))
     }
 }
 

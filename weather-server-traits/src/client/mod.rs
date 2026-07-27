@@ -511,7 +511,7 @@ impl<S, C, B> Api<C> for Client<S, C> where
                 let body = serde_json::from_str::<models::AddWeatherDataResponse>(body)
                     .map_err(|e| ApiError(format!("Response body did not match the schema: {e}")))?;
 
-                Ok(AddWeatherDataResponse::TheMeasurementWasAccepted
+                Ok(AddWeatherDataResponse::Accepted
                     (body)
                 )
             }
@@ -527,7 +527,7 @@ impl<S, C, B> Api<C> for Client<S, C> where
                 let body = serde_json::from_str::<models::Error>(body)
                     .map_err(|e| ApiError(format!("Response body did not match the schema: {e}")))?;
 
-                Ok(AddWeatherDataResponse::TheMeasurementWasMalformed
+                Ok(AddWeatherDataResponse::BadRequest
                     (body)
                 )
             }
@@ -619,7 +619,7 @@ impl<S, C, B> Api<C> for Client<S, C> where
                 let body = serde_json::from_str::<std::collections::HashMap<String, String>>(body)
                     .map_err(|e| ApiError(format!("Response body did not match the schema: {e}")))?;
 
-                Ok(QueryWeatherStationResponse::TheQueryResult
+                Ok(QueryWeatherStationResponse::Success
                     (body)
                 )
             }
@@ -635,7 +635,7 @@ impl<S, C, B> Api<C> for Client<S, C> where
                 let body = serde_json::from_str::<models::Error>(body)
                     .map_err(|e| ApiError(format!("Response body did not match the schema: {e}")))?;
 
-                Ok(QueryWeatherStationResponse::TheQueryWasMalformed
+                Ok(QueryWeatherStationResponse::BadRequest
                     (body)
                 )
             }

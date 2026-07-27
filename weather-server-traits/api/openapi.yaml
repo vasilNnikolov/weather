@@ -50,12 +50,14 @@ paths:
               schema:
                 $ref: "#/components/schemas/QueryResult"
           description: "The query result, as a JSON document."
+          x-response-id: Success
         "400":
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
           description: The query was malformed.
+          x-response-id: BadRequest
       summary: Query a weather station
       tags:
       - weather
@@ -76,12 +78,14 @@ paths:
               schema:
                 $ref: "#/components/schemas/AddWeatherDataResponse"
           description: The measurement was accepted.
+          x-response-id: Accepted
         "400":
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
           description: The measurement was malformed.
+          x-response-id: BadRequest
       summary: Add weather station data
       tags:
       - weather
@@ -115,8 +119,6 @@ components:
           description: Relative humidity in percent.
           example: 63.2
           format: double
-          maximum: 100
-          minimum: 0
           type: number
         pressure_hpa:
           description: Barometric pressure in hectopascals.
@@ -127,14 +129,11 @@ components:
           description: Wind speed in metres per second.
           example: 4.1
           format: double
-          minimum: 0
           type: number
         wind_direction_deg:
           description: Wind direction in degrees clockwise from true north.
           example: 270
           format: double
-          maximum: 360
-          minimum: 0
           type: number
       required:
       - station_id

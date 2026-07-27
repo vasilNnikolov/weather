@@ -309,7 +309,7 @@ where
                                         }
                                         match result {
                                             Ok(rsp) => match rsp {
-                                                AddWeatherDataResponse::TheMeasurementWasAccepted
+                                                AddWeatherDataResponse::Accepted
                                                     (body)
                                                 => {
                                                     *response.status_mut() = StatusCode::from_u16(201).expect("Unable to turn 201 into a StatusCode");
@@ -321,7 +321,7 @@ where
                                                     *response.body_mut() = body_from_string(body);
 
                                                 },
-                                                AddWeatherDataResponse::TheMeasurementWasMalformed
+                                                AddWeatherDataResponse::BadRequest
                                                     (body)
                                                 => {
                                                     *response.status_mut() = StatusCode::from_u16(400).expect("Unable to turn 400 into a StatusCode");
@@ -442,7 +442,7 @@ where
 
                                         match result {
                                             Ok(rsp) => match rsp {
-                                                QueryWeatherStationResponse::TheQueryResult
+                                                QueryWeatherStationResponse::Success
                                                     (body)
                                                 => {
                                                     *response.status_mut() = StatusCode::from_u16(200).expect("Unable to turn 200 into a StatusCode");
@@ -454,7 +454,7 @@ where
                                                     *response.body_mut() = body_from_string(body);
 
                                                 },
-                                                QueryWeatherStationResponse::TheQueryWasMalformed
+                                                QueryWeatherStationResponse::BadRequest
                                                     (body)
                                                 => {
                                                     *response.status_mut() = StatusCode::from_u16(400).expect("Unable to turn 400 into a StatusCode");

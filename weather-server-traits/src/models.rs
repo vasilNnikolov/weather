@@ -388,11 +388,6 @@ pub struct WeatherData {
 
     /// Relative humidity in percent.
     #[serde(rename = "humidity_percent")]
-    #[cfg_attr(not(feature = "validate"), validate(
-            range(min = 0f64, max = 100f64),
-        ))]
-    #[cfg_attr(feature = "validate", validate(minimum = 0f64))]
-    #[cfg_attr(feature = "validate", validate(maximum = 100f64))]
 
     #[serde(skip_serializing_if="Option::is_none")]
     pub humidity_percent: Option<f64>,
@@ -405,21 +400,12 @@ pub struct WeatherData {
 
     /// Wind speed in metres per second.
     #[serde(rename = "wind_speed_ms")]
-    #[cfg_attr(not(feature = "validate"), validate(
-            range(min = 0f64),
-        ))]
-    #[cfg_attr(feature = "validate", validate(minimum = 0f64))]
 
     #[serde(skip_serializing_if="Option::is_none")]
     pub wind_speed_ms: Option<f64>,
 
     /// Wind direction in degrees clockwise from true north.
     #[serde(rename = "wind_direction_deg")]
-    #[cfg_attr(not(feature = "validate"), validate(
-            range(min = 0f64, max = 360f64),
-        ))]
-    #[cfg_attr(feature = "validate", validate(minimum = 0f64))]
-    #[cfg_attr(feature = "validate", validate(maximum = 360f64))]
 
     #[serde(skip_serializing_if="Option::is_none")]
     pub wind_direction_deg: Option<f64>,

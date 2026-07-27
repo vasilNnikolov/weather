@@ -14,7 +14,7 @@ To see how to make this your own, look here:
 [README]((https://openapi-generator.tech))
 
 - API version: 1.0.0
-- Build date: 2026-07-27T22:16:56.775589280Z[Etc/UTC]
+- Build date: 2026-07-27T22:32:25.184641800Z[Etc/UTC]
 - Generator version: 7.25.0-SNAPSHOT
 
 
