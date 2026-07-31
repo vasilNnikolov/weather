@@ -1,0 +1,3 @@
+[submodule "weather-station/external/meshcore"]
+	path = weather-station/external/meshcore
+	url = git@github.com:vasilNnikolov/MeshCore.git
